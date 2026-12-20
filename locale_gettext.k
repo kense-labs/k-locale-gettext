@@ -1,7 +1,7 @@
 namespace locale_gettext;
 
 import std;
-import .internal.core;
+import .internal.locale_gettext_core;
 
 struct MsgResult {
     ok:          bool     = false,
@@ -21,7 +21,7 @@ fn lookup_message(locale_id: i64, key: const u8[:], count: i64) -> MsgResult {
     if key.len == 0 || key.len > 31 || locale_id < 0 || locale_id > 1 || count < 0 {
         return MsgResult { ok: false, rc: 1, .. };
     }
-    let plural = core::is_plural(locale_id, count);
+    let plural = locale_gettext_core::is_plural(locale_id, count);
     if key == "file" {
         var r = MsgResult { ok: true, rc: 0, fallback: false, used_plural: plural, .. };
         if locale_id == 1 {

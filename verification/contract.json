@@ -2,7 +2,7 @@
   "scope": "GNU gettext 风格消息目录与复数形式检索器，按消息键与复数计数选取单复数译文并在缺失时回退原键。",
   "domain": "区域代码、消息键与复数计数值共 36 组译文检索验证。",
   "mutant": [
-    "    let plural = core::is_plural(locale_id, count);",
+    "    let plural = locale_gettext_core::is_plural(locale_id, count);",
     "    let plural = false;"
   ]
 }
