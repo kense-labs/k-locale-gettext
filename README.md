@@ -1,6 +1,6 @@
 # k-locale-gettext
 
-K1304 · 译文目录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1304 · 译文目录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 GNU gettext 风格消息目录与复数形式检索器，按消息键与复数计数选取单复数译文并在缺失时回退原键。
 
@@ -11,7 +11,7 @@ GNU gettext 风格消息目录与复数形式检索器，按消息键与复数�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import locale_gettext;`：
 
 ```sh
-k add kense-labs/k-locale-gettext --version "^0.1.0"
+k add kense-labs/k-locale-gettext --version "^0.1.1"
 k lock
 k audit
 ```

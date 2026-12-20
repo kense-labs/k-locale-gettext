@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `261c75c758fbf77fca6c5c4d9114bb48e7af0823`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2dd930ff54b34bd42140e072594e048837ce824e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为GNU gettext 风格消息目录与复数形式检索器，按消息键与复数计数选取单复数译文并在缺失时回退原键。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 12 个，为假的有 24 个。
 - 输入边界为区域代码、消息键与复数计数值共 36 组译文检索验证。
-- 契约文件 SHA-256 为 `290a39e72f5e19668f8998aa01e4c129d7faeaee7a5e7ae30cd552ee2d48aae7`。
+- 契约文件 SHA-256 为 `2417d8d7921aa97fefb1a5423cee41de738a27af5352893332165ac3cf81db04`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let plural = core::is_plural(locale_id, count);` 改为 `    let plural = false;` 后，第 5 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let plural = locale_gettext_core::is_plural(locale_id, count);` 改为 `    let plural = false;` 后，第 5 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
