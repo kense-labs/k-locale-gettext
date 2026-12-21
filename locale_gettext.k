@@ -11,13 +11,13 @@ struct MsgResult {
     text:        u8[..31] = "",
 }
 
-fn gettext_diagnostic(rc: i64) -> const u8[:] {
+inline fn gettext_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_message_query"; }
     return "unknown_error";
 }
 
-fn lookup_message(locale_id: i64, key: const u8[:], count: i64) -> MsgResult {
+inline fn lookup_message(locale_id: i64, key: const u8[:], count: i64) -> MsgResult {
     if key.len == 0 || key.len > 31 || locale_id < 0 || locale_id > 1 || count < 0 {
         return MsgResult { ok: false, rc: 1, .. };
     }
